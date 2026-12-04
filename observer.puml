@@ -1,0 +1,26 @@
+@startuml
+title Observer: оповещение о прибытии поезда
+
+interface ArrivalListener {
+  +onTrainArrived(stationName, trainNumber)
+}
+
+class Station {
+  -stationName : String
+  -listeners : List<ArrivalListener>
+  +addListener(listener)
+  +removeListener(listener)
+  +trainArrived(trainNumber)
+}
+
+class BoardDisplay
+class JournalLog
+class MailingList
+class AsuDispatcher
+
+Station o--> ArrivalListener : оповещает
+ArrivalListener <|.. BoardDisplay
+ArrivalListener <|.. JournalLog
+ArrivalListener <|.. MailingList
+ArrivalListener <|.. AsuDispatcher
+@enduml

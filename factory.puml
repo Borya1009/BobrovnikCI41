@@ -1,0 +1,33 @@
+@startuml
+title Factory Method: создание вагона
+
+interface Wagon {
+  +description() : String
+  +capacityTons() : double
+}
+
+abstract class WagonCreator {
+  +createWagon(capacityTons) : Wagon
+}
+
+class CoveredWagon
+class Platform
+class TankWagon
+class HopperWagon
+
+class CoveredWagonCreator
+class PlatformCreator
+class TankCreator
+class HopperWagonCreator
+
+WagonCreator ..> Wagon : создаёт
+Wagon <|.. CoveredWagon
+Wagon <|.. Platform
+Wagon <|.. TankWagon
+Wagon <|.. HopperWagon
+
+WagonCreator <|-- CoveredWagonCreator
+WagonCreator <|-- PlatformCreator
+WagonCreator <|-- TankCreator
+WagonCreator <|-- HopperWagonCreator
+@enduml
